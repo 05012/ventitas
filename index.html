@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas ORO - Catálogo de Joyas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1f0e 50%, #1a1a1a 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Portada */
+        .portada {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23FFD700" stroke-width="0.5" opacity="0.3"/><circle cx="50" cy="50" r="30" fill="none" stroke="%23FFD700" stroke-width="0.5" opacity="0.2"/><circle cx="50" cy="50" r="20" fill="none" stroke="%23FFD700" stroke-width="0.5" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portada::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(255,215,0,0.1) 0%, transparent 70%);
+        }
+
+        .particulas-oro {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particula {
+            position: absolute;
+            background: #FFD700;
+            border-radius: 50%;
+            animation: flotar 3s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .titulo-principal {
+            font-size: 6rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255,215,0,0.5);
+            margin-bottom: 1rem;
+            animation: brillo 2s infinite alternate;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes brillo {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.2); }
+        }
+
+        .subtitulo {
+            font-size: 1.5rem;
+            color: #FF8C00;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(255,140,0,0.3);
+        }
+
+        .decoracion-oro {
+            position: absolute;
+            bottom: 20px;
+            font-size: 2rem;
+            color: #FFD700;
+            animation: pulso 2s infinite;
+        }
+
+        @keyframes pulso {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Contenedor de productos */
+        .contenedor-productos {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .seccion-titulo {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .seccion-titulo h2 {
+            font-size: 2.5rem;
+            color: #FF8C00;
+            text-shadow: 0 0 15px rgba(255,140,0,0.2);
+            margin-bottom: 0.5rem;
+        }
+
+        .linea-decorativa {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD700, #228B22, #FFD700, transparent);
+            margin: 0 auto;
+        }
+
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        /* Cards de productos */
+        .card-producto {
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .card-producto:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border-color: transparent;
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a) padding-box,
+                        linear-gradient(45deg, #FF8C00, #228B22, #FFD700) border-box;
+        }
+
+        .card-producto::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,215,0,0.05), transparent);
+            pointer-events: none;
+        }
+
+        .imagen-producto {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 2px solid #FFD700;
+            position: relative;
+            background: linear-gradient(135deg, #1a1206 0%, #2d1f0e 50%, #1a1206 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .imagen-producto img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 1rem;
+        }
+
+        .placeholder-imagen {
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #FFD700;
+            opacity: 0.5;
+        }
+
+        .info-producto {
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .texto-previa {
+            color: #ccc;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-style: italic;
+            border-left: 3px solid #FF8C00;
+            padding-left: 1rem;
+        }
+
+        .nombre-producto {
+            font-size: 1.3rem;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .precio {
+            font-size: 1.8rem;
+            color: #FF8C00;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255,140,0,0.3);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .badge-naranja {
+            background: linear-gradient(45deg, #FF8C00, #FF6347);
+            color: white;
+        }
+
+        .badge-verde {
+            background: linear-gradient(45deg, #228B22, #32CD32);
+            color: white;
+        }
+
+        .boton-detalles {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(45deg, #FF8C00, #FF6347);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .boton-detalles:hover {
+            background: linear-gradient(45deg, #228B22, #32CD32);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(34,139,34,0.3);
+        }
+
+        /* Decoración de fondo */
+        .fondo-decorativo {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .circulo-decorativo {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(255,215,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .titulo-principal {
+                font-size: 3rem;
+            }
+            
+            .grid-productos {
+                grid-template-columns: 1fr;
+            }
+            
+            .portada {
+                height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Portada -->
+    <header class="portada">
+        <div class="particulas-oro" id="particulas"></div>
+        <h1 class="titulo-principal">Ventas ORO</h1>
+        <p class="subtitulo">✨ Elegancia y Calidad en Cada Pieza ✨</p>
+        <div class="decoracion-oro">◆ ◆ ◆</div>
+    </header>
+
+    <!-- Sección de Productos -->
+    <section class="contenedor-productos">
+        <div class="seccion-titulo">
+            <h2>Colección Exclusiva</h2>
+            <div class="linea-decorativa"></div>
+        </div>
+
+        <div class="grid-productos">
+            <!-- Producto 1 -->
+            <article class="card-producto">
+                <div class="imagen-producto">
+                    <div class="placeholder-imagen">💍</div>
+                </div>
+                <div class="info-producto">
+                    <span class="badge badge-naranja">Más Vendido</span>
+                    <h3 class="nombre-producto">Anillo Solitario</h3>
+                    <p class="texto-previa">"Elegante anillo de oro 18k con diamante central, perfecto para ocasiones especiales y compromisos inolvidables."</p>
+                    <div class="precio">$1,299.00</div>
+                    <a href="#" class="boton-detalles">Ver Detalles</a>
+                </div>
+            </article>
+
+            <!-- Producto 2 -->
+            <article class="card-producto">
+                <div class="imagen-producto">
+                    <div class="placeholder-imagen">📿</div>
+                </div>
+                <div class="info-producto">
+                    <span class="badge badge-verde">Nuevo</span>
+                    <h3 class="nombre-producto">Collar Cadena Oro</h3>
+                    <p class="texto-previa">"Delicada cadena de oro 24k con diseño italiano, versátil para uso diario o eventos elegantes."</p>
+                    <div class="precio">$899.00</div>
+                    <a href="#" class="boton-detalles">Ver Detalles</a>
+                </div>
+            </article>
+
+            <!-- Producto 3 -->
+            <article class="card-producto">
+                <div class="imagen-producto">
+                    <div class="placeholder-imagen">👑</div>
+                </div>
+                <div class="info-producto">
+                    <span class="badge badge-naranja">Oferta</span>
+                    <h3 class="nombre-producto">Pulsera Real</h3>
+                    <p class="texto-previa">"Pulsera de oro rosa con incrustaciones de circonitas, diseño inspirado en la realeza europea."</p>
+                    <div class="precio">$749.00</div>
+                    <a href="#" class="boton-detalles">Ver Detalles</a>
+                </div>
+            </article>
+
+            <!-- Producto 4 -->
+            <article class="card-producto">
+                <div class="imagen-producto">
+                    <div class="placeholder-imagen">💎</div>
+                </div>
+                <div class="info-producto">
+                    <span class="badge badge-verde">Premium</span>
+                    <h3 class="nombre-producto">Aretes Diamante</h3>
+                    <p class="texto-previa">"Exquisitos aretes de oro blanco 18k con diamantes certificados, elegancia pura para toda ocasión."</p>
+                    <div class="precio">$1,599.00</div>
+                    <a href="#" class="boton-detalles">Ver Detalles</a>
+                </div>
+            </article>
+
+            <!-- Producto 5 -->
+            <article class="card-producto">
+                <div class="imagen-producto">
+                    <div class="placeholder-imagen">⌚</div>
+                </div>
+                <div class="info-producto">
+                    <span class="badge badge-naranja">Exclusivo</span>
+                    <h3 class="nombre-producto">Reloj Bañado Oro</h3>
+                    <p class="texto-previa">"Elegante reloj con baño de oro de 5 micras, movimiento suizo y correa de piel genuina."</p>
+                    <div class="precio">$2,199.00</div>
+                    <a href="#" class="boton-detalles">Ver Detalles</a>
+                </div>
+            </article>
+
+            <!-- Producto 6 -->
+            <article class="card-producto">
+                <div class="imagen-producto">
+                    <div class="placeholder-imagen">🪙</div>
+                </div>
+                <div class="info-producto">
+                    <span class="badge badge-verde">Colección</span>
+                    <h3 class="nombre-producto">Medalla Conmemorativa</h3>
+                    <p class="texto-previa">"Medalla de oro puro 24k con grabado personalizado, pieza única para coleccionistas exigentes."</p>
+                    <div class="precio">$599.00</div>
+                    <a href="#" class="boton-detalles">Ver Detalles</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <script>
+        // Crear partículas de oro animadas
+        function crearParticulas() {
+            const contenedor = document.getElementById('particulas');
+            for (let i = 0; i < 20; i++) {
+                const particula = document.createElement('div');
+                particula.className = 'particula';
+                particula.style.left = Math.random() * 100 + '%';
+                particula.style.top = Math.random() * 100 + '%';
+                particula.style.width = Math.random() * 5 + 2 + 'px';
+                particula.style.height = particula.style.width;
+                particula.style.animationDelay = Math.random() * 3 + 's';
+                particula.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                contenedor.appendChild(particula);
+            }
+        }
+
+        // Iniciar animaciones cuando carga la página
+        window.addEventListener('load', crearParticulas);
+    </script>
+</body>
+</html>
